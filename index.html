@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ERP Serviacero (Proyecto 2025)</title>
+  <!-- nuevo: hoja de estilos externa -->
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  
+  <!-- LOGIN / AUTH -->
+  <section id="auth">
+    <div class="card auth-card">
+       <!-- LOGO SERVIACERO -->
+       <div class="auth-logo">
+       <img
+        src="https://www.serviacero.com/wp-content/uploads/2024/04/logo_serviacero_centrado_horizontal_black.png"
+        alt="Serviacero"
+      >
+    </div>
+      <div class="brand" style="margin-bottom:12px">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3 12L12 3L21 12" stroke="url(#g)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M5 12V20H10V14H14V20H19V12" stroke="url(#g)" stroke-width="2" stroke-linecap="round"/>
+          <defs><linearGradient id="g" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop stop-color="#22D3EE"/><stop offset="1" stop-color="#60A5FA"/></linearGradient></defs>
+        </svg>
+        <div>
+          <div class="title">ERP Serviacero</div>
+          <div class="subtitle"> Sistema de Control y Gestión Operativa</div>
+        </div>
+      </div>
+
+      <!-- pestañas login / registro -->
+      <div class="auth-tabs">
+        <button id="tabLogin"    class="auth-tab active">Iniciar sesión</button>
+        <button id="tabRegister" class="auth-tab">Crear usuario</button>
+      </div>
+
+      <!-- FORM LOGIN -->
+      <div id="authLoginForm" class="grid" style="gap:12px">
+        <div>
+          <label>Usuario / correo</label>
+          <input id="loginUser" class="input" placeholder="admin o user"/>
+        </div>
+        <div>
+          <label>Contraseña</label>
+          <input id="loginPass" class="input" type="password" placeholder="••••••"/>
+        </div>
+        <div class="tags">
+          <span class="tag">admin / admin123</span>
+          <span class="tag">user / user123</span>
+        </div>
+        <button class="btn primary" id="btnLogin">Entrar</button>
+
+        <div class="auth-switch">
+          ¿No tienes cuenta? <a href="#" id="goToRegister">Regístrate aquí</a>
+       </div>
+
+      </div>
+
+      <!-- FORM REGISTRO -->
+      <div id="authRegisterForm" class="grid hidden" style="gap:12px">
+        <div>
+          <label>Nombre completo </label>
+          <input id="regNombre" class="input" placeholder="Nombre y apellidos"/>
+        </div>
+        <div>
+          <label>Correo (será el usuario)</label>
+          <input id="regEmail" class="input" type="email" placeholder="tucorreo@empresa.com"/>
+        </div>
+        <div>
+          <label>Teléfono</label>
+          <input id="regTel" class="input" placeholder="Opcional"/>
+        </div>
+        <div>
+          <label>Contraseña</label>
+          <input id="regPass" class="input" type="password" placeholder="Mínimo 6 caracteres"/>
+        </div>
+        <div class="subtitle" style="font-size:.8rem">
+          * El acceso al sistema se realiza exclusivamente mediante correo y contraseña.  
+        </div>
+        <button class="btn primary" id="btnRegister">Registrar usuario</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- APP -->
+
+
+  <!-- APP -->
+  <section id="app" class="hidden">
+    <div class="topbar card">
+      <div class="brand">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3 12L12 3L21 12" stroke="url(#g2)" stroke-width="2" stroke-linecap="round"/>
+          <defs><linearGradient id="g2" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop stop-color="#22D3EE"/><stop offset="1" stop-color="#60A5FA"/></linearGradient></defs>
+        </svg>
+        <strong>ERP Serviacero</strong>
+        <span class="tag" id="roleTag">—</span>
+      </div>
+      <div class="toolbar">
+        <button class="btn flat" id="btnExport">Exportar datos (JSON)</button>
+        <button class="btn" id="btnExportReporte">Exportar reporte (MD)</button>
+        <button class="btn" id="btnLogout">Salir</button>
+      </div>
+    </div>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="group">
+          <div class="subtitle" style="margin:6px 0 8px 4px">Módulos</div>
+          <button class="nav-btn active" data-view="dashboard">🏠 Dashboard</button>
+          <button class="nav-btn" data-view="inventario">📦 Inventario</button>
+          <button class="nav-btn" data-view="ventas">🧾 Ventas</button>
+          <!-- NUEVOS -->
+          <button class="nav-btn" data-view="compras">🛒 Compras</button>
+          <button class="nav-btn" data-view="proveedores">🏭 Proveedores</button>
+          <button class="nav-btn" data-view="clientes">👥 Catálogo de Clientes</button>
+          <button class="nav-btn" data-view="finanzas">💰 Finanzas</button>
+          <button class="nav-btn" data-view="pruebas">🧪 Control de Calidad</button>
+        </div>
+        <div class="group" id="adminOnly">
+          <div class="subtitle" style="margin:6px 0 8px 4px">Administración</div>
+          <button class="nav-btn" data-view="usuarios">👤 Usuarios</button>
+        </div>
+      </aside>
+
+      <main class="content">
+        <!-- DASHBOARD -->
+        <section id="view-dashboard">
+          <h2 class="section-title">Resumen</h2>
+          <div class="grid grid-3">
+            <div class="kpi card">
+              <div class="subtitle">SKUs en inventario</div>
+              <div class="title" id="kpiSkus">0</div>
+            </div>
+            <div class="kpi card">
+              <div class="subtitle">Existencias totales</div>
+              <div class="title" id="kpiStock">0</div>
+            </div>
+            <div class="kpi card">
+              <div class="subtitle">Ventas del día</div>
+              <div class="title" id="kpiVentasDia">$0.00</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- INVENTARIO -->
+        <section id="view-inventario" class="hidden">
+          <div class="section-title">
+            <h2>Inventario</h2>
+            <div class="subtitle">Altas, bajas y modificaciones de materiales</div>
+          </div>
+          <div class="toolbar" style="margin-bottom:10px">
+            <button class="btn primary" id="btnNuevoItem">Nuevo artículo</button>
+            <input class="input" id="invSearch" placeholder="Buscar por clave o nombre" style="max-width:260px"/>
+          </div>
+          <div class="card" style="padding:12px">
+            <table>
+              <thead>
+                <tr>
+                  <th>Clave</th>
+                  <th>Nombre</th>
+                  <th>Unidad</th>
+                  <th>Precio</th>
+                  <th>Stock</th>
+                  <th>Estado</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="invRows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- VENTAS -->
+        <section id="view-ventas" class="hidden">
+          <h2 class="section-title">Ventas</h2>
+          <div class="grid grid-2">
+            <div class="card" style="padding:12px">
+              <h3>Nueva venta</h3>
+              <div class="grid" style="gap:8px">
+                <input id="ventaCliente" class="input" placeholder="Cliente" list="clientesList"/>
+                <datalist id="clientesList"></datalist>
+                <div class="grid grid-2">
+                  <input id="ventaItem" class="input" placeholder="Clave o nombre del artículo" list="itemsList"/>
+                  <datalist id="itemsList"></datalist>
+                  <input id="ventaCant" class="input" type="number" placeholder="Cantidad"/>
+                </div>
+                <div class="grid grid-2">
+                  <input id="ventaPrecio" class="input" type="number" placeholder="Precio (se auto rellena)"/>
+                  <button class="btn" id="btnAgregarLinea">Agregar partida</button>
+                </div>
+                <div class="card" style="padding:8px">
+                  <table>
+                    <thead><tr><th>Artículo</th><th>Cant</th><th>PU</th><th>Importe</th><th></th></tr></thead>
+                    <tbody id="ventaLines"></tbody>
+                  </table>
+                </div>
+                <div class="grid grid-2">
+                  <div>
+                    <label><input type="checkbox" id="ventaPagado"/> Marcar como pagada</label>
+                  </div>
+                  <div style="text-align:right">
+                    <div class="title" id="ventaTotal">Total: $0.00</div>
+                    <button class="btn primary" id="btnConfirmarVenta">Confirmar venta</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card" style="padding:12px">
+              <h3>Historial</h3>
+              <table>
+                <thead><tr><th>Folio</th><th>Cliente</th><th>Fecha</th><th>Total</th><th>Estatus</th></tr></thead>
+                <tbody id="ventasRows"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- COMPRAS (nuevo) -->
+        <section id="view-compras" class="hidden">
+          <h2 class="section-title">Compras</h2>
+          <div class="grid grid-2">
+            <div class="card" style="padding:12px">
+              <h3>Nueva compra</h3>
+              <div class="grid" style="gap:8px">
+                <input id="compraProv" class="input" placeholder="Proveedor" list="proveedoresList"/>
+                <datalist id="proveedoresList"></datalist>
+                <div class="grid grid-2">
+                  <input id="compraItem" class="input" placeholder="Clave o nombre del artículo" list="itemsList"/>
+                  <input id="compraCant" class="input" type="number" placeholder="Cantidad"/>
+                </div>
+                <div class="grid grid-2">
+                  <input id="compraCosto" class="input" type="number" placeholder="Costo unitario"/>
+                  <label style="display:flex;align-items:center;gap:8px">
+                    <input type="checkbox" id="compraPagada"/> Pagada
+                  </label>
+                </div>
+                <div style="text-align:right">
+                  <button class="btn primary" id="btnConfirmarCompra">Confirmar compra</button>
+                </div>
+              </div>
+            </div>
+            <div class="card" style="padding:12px">
+              <h3>Historial</h3>
+              <table>
+                <thead><tr><th>Folio</th><th>Proveedor</th><th>Fecha</th><th>Total</th><th>Estatus</th></tr></thead>
+                <tbody id="comprasRows"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- PROVEEDORES -->
+<section id="view-proveedores" class="hidden">
+  <h2 class="section-title">Catálogo de Proveedores</h2>
+  <div class="toolbar">
+    <button class="btn" id="btnNuevoProveedor">Nuevo proveedor</button>
+    <input id="buscarProveedor" class="input" placeholder="Buscar proveedor" style="max-width:260px">
+  </div>
+  <div class="card" style="padding:12px">
+    <table>
+      <thead>
+        <tr>
+          <th>Clave</th>
+          <th>Nombre</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="suppliersRows"></tbody>
+    </table>
+  </div>
+</section>
+
+
+        
+
+        <!-- CLIENTES (nuevo) -->
+        <section id="view-clientes" class="hidden">
+          <h2 class="section-title">Clientes</h2>
+          <div class="toolbar">
+            <button class="btn" id="btnNuevoCliente">Nuevo cliente</button>
+            <input id="buscarCliente" class="input" placeholder="Buscar cliente" style="max-width:260px"/>
+          </div>
+          <div class="card" style="padding:12px">
+            <table>
+              <thead><tr><th>Nombre</th><th>RFC</th><th>Contacto</th><th></th></tr></thead>
+              <tbody id="clientesRows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- FINANZAS (nuevo) -->
+        <section id="view-finanzas" class="hidden">
+          <h2 class="section-title">Finanzas</h2>
+          <div class="grid grid-3">
+            <div class="kpi card">
+              <div class="subtitle">Cuentas por cobrar (CxC)</div>
+              <div class="title" id="kpiCXC">$0.00</div>
+            </div>
+            <div class="kpi card">
+              <div class="subtitle">Cuentas por pagar (CxP)</div>
+              <div class="title" id="kpiCXP">$0.00</div>
+            </div>
+            <div class="kpi card">
+              <div class="subtitle">Margen bruto estimado</div>
+              <div class="title" id="kpiMargen">$0.00</div>
+            </div>
+          </div>
+          <div class="grid grid-2">
+            <div class="card" style="padding:12px">
+              <h3>Detalle CxC (ventas no pagadas)</h3>
+              <table>
+                <thead><tr><th>Folio</th><th>Cliente</th><th>Fecha</th><th>Monto</th><th></th></tr></thead>
+                <tbody id="cxcRows"></tbody>
+              </table>
+            </div>
+            <div class="card" style="padding:12px">
+              <h3>Detalle CxP (compras no pagadas)</h3>
+              <table>
+                <thead><tr><th>Folio</th><th>Proveedor</th><th>Fecha</th><th>Monto</th><th></th></tr></thead>
+                <tbody id="cxpRows"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- USUARIOS (solo admin) -->
+        <section id="view-usuarios" class="hidden">
+          <h2 class="section-title">Usuarios</h2>
+          <div class="toolbar">
+            <button class="btn" id="btnNuevoUsuario">Nuevo usuario</button>
+          </div>
+          <div class="card">
+            <table>
+              <thead><tr><th>Usuario</th><th>Rol</th><th></th></tr></thead>
+              <tbody id="userRows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- PRUEBAS (nuevo) -->
+        <section id="view-pruebas" class="hidden">
+          <h2 class="section-title">Pruebas del funcionamiento ERP Serviacero</h2>
+          <div class="card" style="padding:12px">
+            <div class="toolbar">
+              <button class="btn primary" id="btnRunTests">Correr pruebas</button>
+              <button class="btn" id="btnLimpiarResultados">Limpiar resultados</button>
+            </div>
+            <div id="testOutput"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="footer">· Plataforma integrada Node.js + MySQL _2025_· </div>
+  </section>
+
+  <!-- DIALOGS -->
+  <dialog id="dlgItem">
+    <form method="dialog">
+      <h3 id="dlgItemTitle">Nuevo artículo</h3>
+      <div class="grid" style="gap:8px;margin-top:8px">
+        <input id="f_clave" class="input" placeholder="Clave (única)"/>
+        <input id="f_nombre" class="input" placeholder="Nombre" />
+        <input id="f_unidad" class="input" placeholder="Unidad (kg, pza, m)" />
+        <input id="f_precio" class="input" type="number" placeholder="Precio" />
+        <input id="f_stock" class="input" type="number" placeholder="Stock" />
+      </div>
+      <div class="dialog-actions">
+        <button class="btn" value="cancel">Cancelar</button>
+        <button class="btn primary" id="btnGuardarItem" value="default">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlgUser">
+    <form method="dialog">
+      <h3>Nuevo usuario</h3>
+      <div class="grid" style="gap:8px;margin-top:8px">
+        <input id="u_user" class="input" placeholder="Usuario" required />
+        <input id="u_pass" class="input" type="password" placeholder="Contraseña" required />
+        <select id="u_rol" class="input">
+          <option value="admin">admin</option>
+          <option value="user">user</option>
+        </select>
+      </div>
+      <div class="dialog-actions">
+        <button class="btn" value="cancel">Cancelar</button>
+        <button class="btn primary" id="btnGuardarUsuario" value="default">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlgCliente">
+    <form method="dialog">
+      <h3 id="dlgClienteTitle">Nuevo cliente</h3>
+      <div class="grid" style="gap:8px;margin-top:8px">
+        <input id="c_nombre" class="input" placeholder="Nombre / Razón social"  />
+        <input id="c_rfc" class="input" placeholder="RFC" />
+        <input id="c_contacto" class="input" placeholder="Contacto (tel/correo)" />
+      </div>
+      <div class="dialog-actions">
+        <button class="btn" value="cancel">Cancelar</button>
+        <button class="btn primary" id="btnGuardarCliente" value="default">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlgProveedor">
+    <form method="dialog">
+      <h3 id="dlgProveedorTitle">Nuevo proveedor</h3>
+      <div class="grid" style="gap:8px;margin-top:8px">
+        <input id="p_nombre" class="input" placeholder="Nombre del proveedor" />
+      </div>
+      <div class="dialog-actions">
+        <button class="btn" value="cancel">Cancelar</button>
+        <button class="btn primary" id="btnGuardarProveedor" value="default">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+  
+
+  <!-- nuevo: JS externo -->
+  <script src="app.js"></script>
+</body>
+</html>
